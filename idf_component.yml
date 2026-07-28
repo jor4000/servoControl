@@ -1,0 +1,13 @@
+version: "1.0.0"
+description: "Servo library"
+url: "https://github.com/jor4000/esp-servoControl"
+repository: "https://github.com/jor4000/esp-servoControl.git"
+license: "MIT"
+
+dependencies:
+  idf: ">=5.2"
+
+tags:
+  - driver
+  - mcpwm
+  - servo
