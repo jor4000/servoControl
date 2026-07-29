@@ -1,25 +1,27 @@
 # Servo Component
 
-Este componente proporciona un controlador profesional para servos hobby utilizando el periférico MCPWM del ESP32.
+This component provides a professional-grade driver for hobby servos using the ESP32 MCPWM peripheral.
 
-## Características
+## Features
 
-- Configuración simple de MCPWM para control de servos en un pin GPIO.
-- Rango de ángulos configurable.
-- Rango de pulsos configurable (microsegundos).
-- Frecuencia PWM configurable.
-- Manejo de errores consistente mediante `esp_err_t`.
+- Simple MCPWM configuration for controlling a hobby servo on a single GPIO pin.
+- Configurable angle range.
+- Configurable pulse-width range (microseconds).
+- Configurable PWM frequency.
+- Consistent error handling using `esp_err_t`.
 
-## Requisitos
+## Requirements
 
-El componente depende de los siguientes módulos de ESP-IDF:
+This component depends on the following ESP-IDF modules:
 
 - `esp_driver_mcpwm`
 - `esp_driver_gpio`
 
-## Uso
+(These provide the MCPWM and GPIO driver APIs used by the component.)
 
-Incluye el encabezado del componente y crea una instancia:
+## Usage
+
+Include the component header and create an instance:
 
 ```cpp
 #include "Servo.hpp"
@@ -27,18 +29,18 @@ Incluye el encabezado del componente y crea una instancia:
 Servo servo(GPIO_NUM_4);
 ```
 
-Configura el rango de ángulo antes de inicializar el servo:
+Configure the angle range before initializing the servo:
 
 ```cpp
 servo.setAngleRange(-90.0f, 90.0f);
 ```
 
-Inicia el componente y mueve el servo:
+Start the component and move the servo:
 
 ```cpp
 esp_err_t err = servo.begin();
 if (err != ESP_OK) {
-    ESP_LOGE("MAIN", "No se pudo inicializar el servo: %s", esp_err_to_name(err));
+    ESP_LOGE("MAIN", "Failed to initialize servo: %s", esp_err_to_name(err));
     return;
 }
 
@@ -50,33 +52,33 @@ servo.writeMicroseconds(1500);
 ## API
 
 - `Servo(gpio_num_t pin, uint32_t frequencyHz = 50)`
-  - Constructor que inicializa el pin de salida PWM y la frecuencia predeterminada.
+  - Constructor that sets the output pin and default PWM frequency.
 
 - `esp_err_t begin()`
-  - Configura MCPWM y arranca la señal PWM.
-  - Retorna `ESP_OK` en éxito o un código de error de ESP-IDF.
+  - Configures MCPWM and starts the PWM signal.
+  - Returns `ESP_OK` on success or an ESP-IDF error code on failure.
 
 - `esp_err_t write(float angle)`
-  - Mueve el servo al ángulo deseado dentro del rango configurado.
-  - Los valores fuera del rango se recortan automáticamente.
+  - Moves the servo to the desired angle within the configured range.
+  - Values outside the range are automatically clamped.
 
 - `esp_err_t writeMicroseconds(uint32_t pulseWidthUs)`
-  - Ajusta directamente el ancho de pulso en microsegundos.
-  - El valor se recorta al rango configurado de pulsos.
+  - Sets the pulse width in microseconds directly.
+  - The value is clamped to the configured pulse-width range.
 
 - `esp_err_t setAngleRange(float minAngle, float maxAngle)`
-  - Define el rango de ángulos válido para el servo.
+  - Defines the valid angle range for the servo.
 
 - `esp_err_t setPulseWidthRange(uint32_t minPulseUs, uint32_t maxPulseUs)`
-  - Define el rango de ancho de pulso válido para el servo.
+  - Defines the valid pulse-width range for the servo.
 
 - `esp_err_t setFrequency(uint32_t frequencyHz)`
-  - Define la frecuencia del PWM antes de inicializar el componente.
+  - Sets the PWM frequency (should be called before `begin`).
 
 - `bool isReady() const noexcept`
-  - Devuelve `true` si el servo se ha inicializado correctamente.
+  - Returns `true` if the servo has been initialized successfully.
 
-## Ejemplo completo
+## Full example
 
 ```cpp
 #include "Servo.hpp"
@@ -92,7 +94,7 @@ extern "C" void app_main()
 
     esp_err_t err = servo.begin();
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Error al inicializar el servo: %s", esp_err_to_name(err));
+        ESP_LOGE(TAG, "Failed to initialize servo: %s", esp_err_to_name(err));
         return;
     }
 
